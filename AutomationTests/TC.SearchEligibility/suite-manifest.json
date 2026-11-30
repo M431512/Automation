@@ -7,22 +7,12 @@
   "author": "Ohio Developer Workspace",
   "testCases": [
     {
-      "testCaseId": "TC_ELIG_20",
-      "testCaseName": "OhidLoginAndSearchEligibility",
-      "testCaseDescription": "OH|ID login with authenticator code, then search member eligibility",
-      "entryClass": "TC.MemberEligibilitySearch.Tests.OhidEligibilitySearchTest",
-      "entryMethod": "OhidLoginAndSearchEligibility",
-      "displayOrder": 1,
-      "estimatedDurationSeconds": 900,
-      "testCaseType": "Integration"
-    },
-    {
       "testCaseId": "TCSearchEligibility",
-      "testCaseName": "SearchMemberEligibility",
+      "testCaseName": "SearchEligibilityLegacy",
       "testCaseDescription": "Search Member Eligibility",
-      "entryClass": "TC.MemberEligibilitySearch.Tests.SearchEligiblityTest",
-      "entryMethod": "SearchMemberEligibility",
-      "displayOrder": 2,
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "SearchEligibilityLegacy",
+      "displayOrder": 1,
       "estimatedDurationSeconds": 600,
       "testCaseType": "Integration"
     },
@@ -30,9 +20,129 @@
       "testCaseId": "TC_ELIG_01",
       "testCaseName": "SearchMemberEligibility",
       "testCaseDescription": "Search member eligibility by Medicaid Billing Number, date of birth and dates of service",
-      "entryClass": "TC.MemberEligibilitySearch.Tests.SearchMemberEligibilityTest",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
       "entryMethod": "SearchMemberEligibility",
+      "displayOrder": 2,
+      "estimatedDurationSeconds": 900,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_02",
+      "testCaseName": "Baseline_RecordedMember_ReturnsRecords",
+      "testCaseDescription": "Recorded working member 910002341162 returns recipient and plan records",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "Baseline_RecordedMember_ReturnsRecords",
       "displayOrder": 3,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_03",
+      "testCaseName": "Member1_ReturnsRecords",
+      "testCaseDescription": "Member 910000710376 returns recipient and plan records",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "Member1_ReturnsRecords",
+      "displayOrder": 4,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_04",
+      "testCaseName": "Member2_ReturnsRecords",
+      "testCaseDescription": "Member 910000710376 returns recipient and plan records",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "Member2_ReturnsRecords",
+      "displayOrder": 5,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_05",
+      "testCaseName": "Member3_ReturnsRecords",
+      "testCaseDescription": "Member 109596526399 returns recipient and plan records",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "Member3_ReturnsRecords",
+      "displayOrder": 6,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_06",
+      "testCaseName": "Member4_ReturnsRecords",
+      "testCaseDescription": "Member 109596526399 returns recipient and plan records",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "Member4_ReturnsRecords",
+      "displayOrder": 7,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_07",
+      "testCaseName": "UnknownMedicaidId_ShowsError",
+      "testCaseDescription": "Unknown Medicaid ID shows an error and no recipient information",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "UnknownMedicaidId_ShowsError",
+      "displayOrder": 8,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_08",
+      "testCaseName": "WrongDateOfBirth_ShowsError",
+      "testCaseDescription": "Valid Medicaid ID with a wrong date of birth shows an error",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "WrongDateOfBirth_ShowsError",
+      "displayOrder": 9,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_09",
+      "testCaseName": "MissingMedicaidId_ShowsValidation",
+      "testCaseDescription": "Missing Medicaid ID and SSN shows a validation message",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "MissingMedicaidId_ShowsValidation",
+      "displayOrder": 10,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_10",
+      "testCaseName": "MissingDateOfBirth_ShowsValidation",
+      "testCaseDescription": "Missing date of birth shows a validation message",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "MissingDateOfBirth_ShowsValidation",
+      "displayOrder": 11,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_11",
+      "testCaseName": "FromDosAfterToDos_ShowsValidation",
+      "testCaseDescription": "From date of service after To date of service shows a validation message",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "FromDosAfterToDos_ShowsValidation",
+      "displayOrder": 12,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_12",
+      "testCaseName": "InvalidMedicaidIdFormat_ShowsValidation",
+      "testCaseDescription": "Invalid Medicaid ID format shows a validation message",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.MemberEligibilitySearchTests",
+      "entryMethod": "InvalidMedicaidIdFormat_ShowsValidation",
+      "displayOrder": 13,
+      "estimatedDurationSeconds": 600,
+      "testCaseType": "Integration"
+    },
+    {
+      "testCaseId": "TC_ELIG_20",
+      "testCaseName": "OhidLoginAndSearchEligibility",
+      "testCaseDescription": "OH|ID login with authenticator code, then search member eligibility",
+      "entryClass": "TC.MemberEligibilitySearch.Tests.OhidEligibilitySearchTest",
+      "entryMethod": "OhidLoginAndSearchEligibility",
+      "displayOrder": 14,
       "estimatedDurationSeconds": 900,
       "testCaseType": "Integration"
     }

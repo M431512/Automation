@@ -1,0 +1,13 @@
+﻿{
+    "Provider":  {
+                     "ProviderMedicaidId":  "2422659"
+                 },
+    "Member2":  {
+                    "MedicaidBillingNumber":  "910000710376",
+                    "Ssn":  "",
+                    "DateOfBirth":  "1962-08-26",
+                    "FromDateOfService":  "2026-10-07",
+                    "ToDateOfService":  "2026-10-08",
+                    "ExpectedMessage":  ""
+                }
+}

@@ -1,0 +1,13 @@
+﻿{
+    "Provider":  {
+                     "ProviderMedicaidId":  "2422659"
+                 },
+    "InvalidMedicaidIdFormat":  {
+                                    "MedicaidBillingNumber":  "12AB",
+                                    "Ssn":  "",
+                                    "DateOfBirth":  "1966-02-24",
+                                    "FromDateOfService":  "2026-10-07",
+                                    "ToDateOfService":  "2026-10-08",
+                                    "ExpectedMessage":  "12-digit number is required"
+                                }
+}

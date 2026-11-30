@@ -3,35 +3,35 @@
         "Id":  56,
         "SectionID":  48,
         "SectionName":  "SearchMemberEligiblity",
-        "TestContent":  "[\n  {\"FieldName\":\"RegID\",\"FieldValue\":\"0005987\"},\n  {\"FieldName\":\"MedicaidBillingNumber\",\"FieldValue\":\"0005987\"},\n  {\"FieldName\":\"DateOfBirth\",\"FieldValue\":\"6/12/1985\"},\n  {\"FieldName\":\"FromDOS\",\"FieldValue\":\"1/1/2026\"},\n  {\"FieldName\":\"ToDOS\",\"FieldValue\":\"9/1/2026\"},\n  {\"FieldName\":\"ProcedureCode\",\"FieldValue\":\"D0150\"},\n  {\"FieldName\":\"SSN\",\"FieldValue\":\"123456789\"}\n]",
+        "TestContent":  "[\n  {\"FieldName\":\"RegID\",\"FieldValue\":\"2422659\"},\n  {\"FieldName\":\"MedicaidBillingNumber\",\"FieldValue\":\"910002341162\"},\n  {\"FieldName\":\"DateOfBirth\",\"FieldValue\":\"02/24/1966\"},\n  {\"FieldName\":\"FromDOS\",\"FieldValue\":\"10/07/2026\"},\n  {\"FieldName\":\"ToDOS\",\"FieldValue\":\"10/08/2026\"},\n  {\"FieldName\":\"ProcedureCode\",\"FieldValue\":\"\"},\n  {\"FieldName\":\"SSN\",\"FieldValue\":\"\"}\n]",
         "automationContents":  [
                                    {
                                        "FieldName":  "RegID",
-                                       "FieldValue":  "0005987"
+                                       "FieldValue":  "2422659"
                                    },
                                    {
                                        "FieldName":  "MedicaidBillingNumber",
-                                       "FieldValue":  "0005987"
+                                       "FieldValue":  "910002341162"
                                    },
                                    {
                                        "FieldName":  "DateOfBirth",
-                                       "FieldValue":  "6/12/1985"
+                                       "FieldValue":  "02/24/1966"
                                    },
                                    {
                                        "FieldName":  "FromDOS",
-                                       "FieldValue":  "1/1/2026"
+                                       "FieldValue":  "10/07/2026"
                                    },
                                    {
                                        "FieldName":  "ToDOS",
-                                       "FieldValue":  "9/1/2026"
+                                       "FieldValue":  "10/08/2026"
                                    },
                                    {
                                        "FieldName":  "ProcedureCode",
-                                       "FieldValue":  "D0150"
+                                       "FieldValue":  ""
                                    },
                                    {
                                        "FieldName":  "SSN",
-                                       "FieldValue":  "123456789"
+                                       "FieldValue":  ""
                                    }
                                ]
     },
@@ -39,35 +39,35 @@
         "Id":  80,
         "SectionID":  48,
         "SectionName":  "SearchMemberEligiblity",
-        "TestContent":  "[\n  {\"FieldName\":\"RegID\",\"FieldValue\":\"0005987\"},\n  {\"FieldName\":\"MedicaidBillingNumber\",\"FieldValue\":\"0005987\"},\n  {\"FieldName\":\"DateOfBirth\",\"FieldValue\":\"6/12/1985\"},\n  {\"FieldName\":\"FromDOS\",\"FieldValue\":\"1/1/2026\"},\n  {\"FieldName\":\"ToDOS\",\"FieldValue\":\"9/1/2026\"},\n  {\"FieldName\":\"ProcedureCode\",\"FieldValue\":\"D0150\"},\n  {\"FieldName\":\"SSN\",\"FieldValue\":\"123456789\"}\n]",
+        "TestContent":  "[\n  {\"FieldName\":\"RegID\",\"FieldValue\":\"2422659\"},\n  {\"FieldName\":\"MedicaidBillingNumber\",\"FieldValue\":\"910002341162\"},\n  {\"FieldName\":\"DateOfBirth\",\"FieldValue\":\"02/24/1966\"},\n  {\"FieldName\":\"FromDOS\",\"FieldValue\":\"10/07/2026\"},\n  {\"FieldName\":\"ToDOS\",\"FieldValue\":\"10/08/2026\"},\n  {\"FieldName\":\"ProcedureCode\",\"FieldValue\":\"\"},\n  {\"FieldName\":\"SSN\",\"FieldValue\":\"\"}\n]",
         "automationContents":  [
                                    {
                                        "FieldName":  "RegID",
-                                       "FieldValue":  "0005987"
+                                       "FieldValue":  "2422659"
                                    },
                                    {
                                        "FieldName":  "MedicaidBillingNumber",
-                                       "FieldValue":  "0005987"
+                                       "FieldValue":  "910002341162"
                                    },
                                    {
                                        "FieldName":  "DateOfBirth",
-                                       "FieldValue":  "6/12/1985"
+                                       "FieldValue":  "02/24/1966"
                                    },
                                    {
                                        "FieldName":  "FromDOS",
-                                       "FieldValue":  "1/1/2026"
+                                       "FieldValue":  "10/07/2026"
                                    },
                                    {
                                        "FieldName":  "ToDOS",
-                                       "FieldValue":  "9/1/2026"
+                                       "FieldValue":  "10/08/2026"
                                    },
                                    {
                                        "FieldName":  "ProcedureCode",
-                                       "FieldValue":  "D0150"
+                                       "FieldValue":  ""
                                    },
                                    {
                                        "FieldName":  "SSN",
-                                       "FieldValue":  "123456789"
+                                       "FieldValue":  ""
                                    }
                                ]
     }

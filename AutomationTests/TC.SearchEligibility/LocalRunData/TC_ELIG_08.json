@@ -1,0 +1,13 @@
+﻿{
+    "Provider":  {
+                     "ProviderMedicaidId":  "2422659"
+                 },
+    "WrongDateOfBirth":  {
+                             "MedicaidBillingNumber":  "910002341162",
+                             "Ssn":  "",
+                             "DateOfBirth":  "1980-01-01",
+                             "FromDateOfService":  "2026-10-07",
+                             "ToDateOfService":  "2026-10-08",
+                             "ExpectedMessage":  "No records returned"
+                         }
+}

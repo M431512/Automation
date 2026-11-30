@@ -1,0 +1,49 @@
+using System;
+
+namespace TestDataModels
+{
+    public class MemberEligibilityScenarios
+    {
+        private const string KnownMember = "910002341162";
+        private static readonly DateTime KnownMemberDob = new(1966, 2, 24);
+        private static readonly DateTime FromDos = new(2026, 10, 7);
+        private static readonly DateTime ToDos = new(2026, 10, 8);
+
+        public EligibilityProvider Provider { get; set; } = new()
+        {
+            ProviderMedicaidId = "2422659",
+        };
+
+        public EligibilityScenario Baseline { get; set; } = Search(KnownMember, KnownMemberDob);
+        public EligibilityScenario Member1 { get; set; } = Search("910000710376", new DateTime(1962, 8, 26));
+        public EligibilityScenario Member2 { get; set; } = Search("910000710376", new DateTime(1962, 8, 26));
+        public EligibilityScenario Member3 { get; set; } = Search("109596526399", new DateTime(2011, 11, 22));
+        public EligibilityScenario Member4 { get; set; } = Search("109596526399", new DateTime(2011, 11, 22));
+
+        public EligibilityScenario UnknownMedicaidId { get; set; } = Search("999999999999", KnownMemberDob, expectedMessage: "No records returned");
+        public EligibilityScenario WrongDateOfBirth { get; set; } = Search(KnownMember, new DateTime(1980, 1, 1), expectedMessage: "No records returned");
+        public EligibilityScenario MissingMedicaidId { get; set; } = Search("", KnownMemberDob, expectedMessage: "Please Enter Medicaid Billing Number or SSN");
+        public EligibilityScenario MissingDateOfBirth { get; set; } = Search(KnownMember, null, expectedMessage: "Please Enter Date Of Birth");
+        public EligibilityScenario FromAfterToDos { get; set; } = Search(KnownMember, KnownMemberDob, ToDos, FromDos, "To DOS must be greater than From DOS");
+        public EligibilityScenario InvalidMedicaidIdFormat { get; set; } = Search("12AB", KnownMemberDob, expectedMessage: "12-digit number is required");
+
+        private static EligibilityScenario Search(string medicaidId, DateTime? dateOfBirth, DateTime? from = null, DateTime? to = null, string expectedMessage = "") => new()
+        {
+            MedicaidBillingNumber = medicaidId,
+            DateOfBirth = dateOfBirth,
+            FromDateOfService = from ?? FromDos,
+            ToDateOfService = to ?? ToDos,
+            ExpectedMessage = expectedMessage,
+        };
+    }
+
+    public class EligibilityScenario
+    {
+        public string MedicaidBillingNumber { get; set; } = "";
+        public string Ssn { get; set; } = "";
+        public DateTime? DateOfBirth { get; set; }
+        public DateTime? FromDateOfService { get; set; }
+        public DateTime? ToDateOfService { get; set; }
+        public string ExpectedMessage { get; set; } = "";
+    }
+}

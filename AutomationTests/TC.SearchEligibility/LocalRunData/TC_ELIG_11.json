@@ -1,0 +1,13 @@
+﻿{
+    "Provider":  {
+                     "ProviderMedicaidId":  "2422659"
+                 },
+    "FromAfterToDos":  {
+                           "MedicaidBillingNumber":  "910002341162",
+                           "Ssn":  "",
+                           "DateOfBirth":  "1966-02-24",
+                           "FromDateOfService":  "2026-10-08",
+                           "ToDateOfService":  "2026-10-07",
+                           "ExpectedMessage":  "To DOS must be greater than From DOS"
+                       }
+}

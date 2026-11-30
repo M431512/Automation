@@ -4563,3 +4563,17 @@ defaults - use "Reset all to defaults" to run with the recorded values.
   - It writes `suite-manifest.json` into the test project folder (only when the content changes) and adds it to the release zip.
   - Suite values come from the csproj `TestSuiteName`, `Version`, `Description` and `Authors`. Test cases come from the NUnit attributes: TestCaseId/Description properties, CancelAfter, Category.
   - Details: `docs/SuiteManifest.md`.
+
+## TC.MemberEligibilitySearch: two test suites - normal login and SSO
+- **Normal PNM login:** `Tests/MemberEligibilitySearchTests.cs` (`BaseFeatureFixture`) holds every normal-login test: `TCSearchEligibility` (method `SearchEligibilityLegacy`), `TC_ELIG_01` (`SearchMemberEligibility`) and the scenario tests `TC_ELIG_02` - `TC_ELIG_12`. The old classes `SearchEligiblityTest`, `SearchMemberEligibilityTest` and `MemberEligibilityScenarioTest` were merged into it.
+- **SSO (OH|ID):** `Tests/OhidEligibilitySearchTest.cs` (`OhidFeatureFixture`), `TC_ELIG_20`, unchanged.
+- `[TestDataFlow]` / `[TestDataNote]` are on each **method** (TC_ELIG_01 uses `MemberEligibilitySearch`, TC_ELIG_02-12 use `MemberEligibilityScenarios`, the legacy test uses automation data). Don't put them on the class - they would apply to every test in the suite.
+- Moving a test to another class changes its class name, so Portal assignments made against the old class (`SearchMemberEligibilityTest`, `SearchEligiblityTest`) must be re-assigned after the new DLL is deployed.
+- Data model `TestDataModels/MemberEligibilityScenarios.cs` (one section per scenario), helper `Pages/EligibilitySearchSteps.cs`, local data `LocalRunData/TC_ELIG_02..12.json`.
+- `TCSearchEligibility` was rewritten on `EligibilitySearchSteps` (the old `Pages/SearchEligibilityPage.cs` ids `#eligibilitysearch` / `ctl00_MainContent_ucRecipientEligibilitySearch_*` no longer exist on the E2E page). It still reads the legacy automation data (flow/section `SearchMemberEligiblity`: RegID, MedicaidBillingNumber, DateOfBirth, FromDOS, ToDOS, SSN) and requires recipient MBN, last name, first name and DOB. `LocalRunData/TCSearchEligibility.json` holds the working member; the old page object stays because `TC.E2EP3Demo` still uses it.
+- Data comes from a working TestCase Studio recording: DOS window **10/07/2026 - 10/08/2026**, SSN empty. A 9-month window (01/01 - 10/14) made E2E return "An error occurred while processing the request" for every member.
+- Recipient values on the result page are **read-only inputs**, not page text; `MemberEligibilityPage.ResultSections()` reads every `div.claimTitle` section (fields + table rows) by JavaScript. "Found" = recipient *Medicaid Billing Number* input equals the searched MBN.
+- Positive tests require recipient MBN/DOB/name and >= 1 BENEFIT/ASSIGNMENT PLAN(S) row; all other sections (Managed Care, TPL, Patient Liability, LTC, Lock-In, Medicare, Service Limitation, Restricted Coverage, Associated Children) are expanded, logged and screenshotted.
+- Client-side validator messages are written into `spantxt*` elements (page script `validateFields()`); server "not found" is `Error Code: 4, Error Description: No records returned.`
+- 109445078899 and 910001235575 are found but E2E returns no benefit plans for 10/07 - 10/08/2026, so TC_ELIG_03 / TC_ELIG_05 now use the passing members 910000710376 and 109596526399.
+- Local runs of `MemberEligibilitySearchTests` (TCSearchEligibility, TC_ELIG_01 - TC_ELIG_12) use DOS 10/07 - 10/08/2026.
